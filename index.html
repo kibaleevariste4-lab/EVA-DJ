@@ -3,175 +3,341 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EVA DJ</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b13;color:white;font-family:Arial,sans-serif}
-header{padding:12px;text-align:center;background:#151827;border-bottom:2px solid #8b42ff}
-h1{margin:0;color:#54caff;letter-spacing:3px}
+
+body{
+margin:0;
+background:#080b14;
+color:white;
+font-family:Arial,sans-serif;
+}
+
+header{
+padding:12px;
+text-align:center;
+background:#131722;
+border-bottom:2px solid #54caff;
+}
+
+h1{margin:0;color:#54caff;letter-spacing:2px}
 .status{color:#55e6a5;font-size:12px;margin-top:5px}
-main{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.panel{background:#171c2c;border:1px solid #39415b;border-radius:14px;padding:12px}
-h2{font-size:17px;color:#55caff}
+
+main{
+padding:12px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.panel{
+background:#171c2c;
+border:1px solid #39415c;
+border-radius:12px;
+padding:12px;
+min-width:0;
+}
+
+h2{
+font-size:17px;
+color:#54caff;
+text-align:center;
+}
+
 .deck{text-align:center}
-.disc{width:130px;height:130px;margin:12px auto;border-radius:50%;
-background:repeating-radial-gradient(circle,#111 0 4px,#292d3c 5px 8px);
-border:4px solid #8b42ff;display:flex;align-items:center;justify-content:center}
-.center{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#276bff,#a42dff);display:flex;align-items:center;justify-content:center;font-weight:bold}
-button{background:#303b59;color:white;border:1px solid #6575a5;border-radius:8px;padding:10px;margin:4px;font-weight:bold}
+
+.disc{
+width:145px;
+height:145px;
+margin:12px auto;
+border-radius:50%;
+background:repeating-radial-gradient(circle,#111 0,#111 9px,#292929 10px,#171717 19px);
+border:4px solid #8b42ff;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 15px #5425a5;
+}
+
+.center{
+width:62px;
+height:62px;
+border-radius:50%;
+background:#090b13 url('file_00000000a5848210804f6cb830823f44.png') center/cover no-repeat;
+border:2px solid #54caff;
+}
+
+button{
+background:#303b59;
+color:white;
+border:1px solid #53658b;
+padding:9px 11px;
+border-radius:7px;
+margin:3px;
+}
+
 button:active{background:#8b42ff}
-input[type=range]{width:100%;accent-color:#a34dff}
-video{width:100%;max-height:130px;background:black;border-radius:8px}
-.library{grid-column:1/-1}
-.file{background:#252c40;padding:10px;border-radius:9px;margin:8px 0}
-.file button{padding:7px}
+
+input[type=range]{
+width:100%;
+accent-color:#54caff;
+}
+
+label{
+display:block;
+margin-top:8px;
+color:#d6e2ff;
+}
+
+audio{width:100%}
+
+video{
+width:100%;
+max-height:150px;
+background:black;
+border-radius:7px;
+display:none;
+}
+
+.library,.mixer,.import{grid-column:1/-1}
+
+.file{
+background:#252c40;
+padding:9px;
+border-radius:8px;
+margin:7px 0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:5px;
+flex-wrap:wrap;
+}
+
 small{color:#aab5ce}
-#cross{width:100%}
-@media(orientation:portrait){main{min-width:650px}body{overflow-x:auto}}
+
+#files{
+max-height:250px;
+overflow:auto;
+}
+
+@media(max-width:600px){
+main{grid-template-columns:1fr 1fr;padding:6px;gap:6px}
+.panel{padding:7px}
+.disc{width:110px;height:110px}
+.center{width:52px;height:52px}
+button{padding:7px 8px;font-size:11px}
+h2{font-size:14px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>👑 EVA DJ</h1>
-<div class="status">● HORS LIGNE — MODE LOCAL</div>
+<div class="status">● HORS LIGNE – MODE LOCAL</div>
 </header>
 
 <main>
+
 <section class="panel deck">
-<h2>DECK 1</h2>
-<div class="disc"><div class="center">EVA DJ</div></div>
+<h2>DECK 1 / A</h2>
+<div class="disc"><div class="center"></div></div>
 <div id="name1">Aucun fichier chargé</div>
-<audio id="audio1" controls style="width:100%"></audio>
+<audio id="audio1" controls style="width:100%;display:none"></audio>
 <video id="video1" controls></video>
 <br>
 <button onclick="play(1)">▶ LECTURE</button>
-<button onclick="pause(1)">Ⅱ PAUSE</button>
-<button onclick="stop(1)">■ STOP</button>
+<button onclick="pause(1)">⏸ PAUSE</button>
+<button onclick="stop(1)">⏹ STOP</button>
+<button onclick="sync(1)">SYNC A → B</button>
 <label>Volume Deck 1</label>
-<input id="vol1" type="range" min="0" max="1" step=".01" value="1" oninput="volume(1)">
+<input id="vol1" type="range" min="0" max="1" step="0.01" value="1" oninput="crossfade()">
 </section>
 
 <section class="panel deck">
-<h2>DECK 2</h2>
-<div class="disc"><div class="center">EVA DJ</div></div>
+<h2>DECK 2 / B</h2>
+<div class="disc"><div class="center"></div></div>
 <div id="name2">Aucun fichier chargé</div>
-<audio id="audio2" controls style="width:100%"></audio>
+<audio id="audio2" controls style="width:100%;display:none"></audio>
 <video id="video2" controls></video>
 <br>
 <button onclick="play(2)">▶ LECTURE</button>
-<button onclick="pause(2)">Ⅱ PAUSE</button>
-<button onclick="stop(2)">■ STOP</button>
+<button onclick="pause(2)">⏸ PAUSE</button>
+<button onclick="stop(2)">⏹ STOP</button>
+<button onclick="sync(2)">SYNC B → A</button>
 <label>Volume Deck 2</label>
-<input id="vol2" type="range" min="0" max="1" step=".01" value="1" oninput="volume(2)">
+<input id="vol2" type="range" min="0" max="1" step="0.01" value="1" oninput="crossfade()">
 </section>
 
-<section class="panel">
-<h2>TABLE DE MIXAGE</h2>
-<label>Crossfader</label>
-<input id="cross" type="range" min="0" max="100" value="50" oninput="mix()">
-<button onclick="sync()">SYNC (prototype)</button>
+<section class="panel mixer">
+<h2>🎚️ TABLE DE MIXAGE EVA DJ</h2>
+<label>Crossfader Deck A / Deck B</label>
+<input id="cross" type="range" min="0" max="1" step="0.01" value="0.5" oninput="crossfade()">
+<label>Volume général</label>
+<input id="master" type="range" min="0" max="1" step="0.01" value="1" oninput="crossfade()">
 </section>
 
-<section class="panel">
-<h2>IMPORTATION</h2>
-<button onclick="document.getElementById('music').click()">＋ Importer musique</button>
-<button onclick="document.getElementById('videos').click()">＋ Importer vidéo</button>
+<section class="panel import">
+<h2>📂 IMPORTATION</h2>
+<button onclick="document.getElementById('music').click()">🎵 IMPORTER AUDIO</button>
+<button onclick="document.getElementById('videos').click()">🎬 IMPORTER VIDÉO</button>
+<button onclick="document.getElementById('samples').click()">🥁 IMPORTER SAMPLES</button>
+
 <input hidden id="music" type="file" accept="audio/*" multiple onchange="addFiles(this,'audio')">
 <input hidden id="videos" type="file" accept="video/*" multiple onchange="addFiles(this,'video')">
-<p><small>Choisis un fichier, puis envoie-le vers le Deck 1 ou le Deck 2.</small></p>
+<input hidden id="samples" type="file" accept="audio/*" multiple onchange="addFiles(this,'sample')">
+
+<p><small>Choisis un fichier puis envoie-le sur le Deck 1 ou le Deck 2.</small></p>
 </section>
 
 <section class="panel library">
 <h2>📁 BIBLIOTHÈQUE EVA DJ</h2>
-<button onclick="show('all')">Tous</button>
-<button onclick="show('audio')">🎵 Musiques</button>
-<button onclick="show('video')">🎬 Vidéos</button>
-<button onclick="show('audio')">Samples audio</button>
-<div id="files"><small>Aucun fichier importé pour le moment.</small></div>
+<button onclick="show('all')">TOUS</button>
+<button onclick="show('audio')">🎵 MUSIQUES</button>
+<button onclick="show('video')">🎬 VIDÉOS</button>
+<button onclick="show('sample')">🥁 SAMPLES</button>
+<div id="files"><small>Aucun fichier importé.</small></div>
 </section>
+
+<section class="panel">
+<h2>🎛️ OUTILS DJ</h2>
+<button onclick="alert('Le moteur BPM automatique sera ajouté dans une prochaine version.')">BPM AUTO</button>
+<button onclick="alert('Les stems Vocals, Drums, Bass, Melody et Instrumental seront ajoutés avec un moteur de séparation audio.')">STEMS</button>
+<button onclick="alert('Le sampler avancé sera ajouté dans une prochaine version.')">SAMPLER</button>
+<button onclick="alert('Les effets audio avancés seront ajoutés dans une prochaine version.')">EFFETS DJ</button>
+<p><small>Modules avancés en préparation.</small></p>
+</section>
+
 </main>
 
 <script>
 let library=[];
+
 function addFiles(input,type){
- for(const file of input.files){
-  library.push({file,type,url:URL.createObjectURL(file)});
- }
- show('all');
- input.value='';
+for(const file of input.files){
+library.push({
+file:file,
+type:type,
+url:URL.createObjectURL(file),
+name:file.name
+});
 }
+show('all');
+input.value='';
+}
+
 function show(filter){
- const box=document.getElementById('files');
- box.innerHTML='';
- const items=library.filter(x=>filter==='all'||x.type===filter);
- if(!items.length){box.innerHTML='<small>Aucun fichier dans cette catégorie.</small>';return;}
- items.forEach((item)=>{
-  const index=library.indexOf(item);
-  const div=document.createElement('div');
-  div.className='file';
-  const title=document.createElement('div');
-  title.textContent=(item.type==='audio'?'🎵 ':'🎬 ')+item.file.name;
-  div.appendChild(title);
-  const b1=document.createElement('button');
-  b1.textContent='Envoyer au Deck 1';
-  b1.onclick=()=>loadFile(index,1);
-  const b2=document.createElement('button');
-  b2.textContent='Envoyer au Deck 2';
-  b2.onclick=()=>loadFile(index,2);
-  div.append(b1,b2);
-  box.appendChild(div);
- });
+const box=document.getElementById('files');
+box.innerHTML='';
+
+const items=library.filter(item=>
+filter==='all'||item.type===filter
+);
+
+if(!items.length){
+box.innerHTML='<small>Aucun fichier importé.</small>';
+return;
 }
+
+items.forEach(item=>{
+const index=library.indexOf(item);
+const div=document.createElement('div');
+div.className='file';
+
+const title=document.createElement('span');
+title.textContent=(item.type==='video'?'🎬 ':item.type==='sample'?'🥁 ':'🎵 ')+item.name;
+
+const b1=document.createElement('button');
+b1.textContent='Deck 1';
+b1.onclick=()=>loadFile(index,1);
+
+const b2=document.createElement('button');
+b2.textContent='Deck 2';
+b2.onclick=()=>loadFile(index,2);
+
+div.append(title,b1,b2);
+box.appendChild(div);
+});
+}
+
 function loadFile(index,deck){
- const item=library[index];
- const audio=document.getElementById('audio'+deck);
- const video=document.getElementById('video'+deck);
- document.getElementById('name'+deck).textContent=item.file.name;
- if(item.type==='audio'){
-  video.pause();video.removeAttribute('src');video.load();video.style.display='none';
-  audio.src=item.url;audio.style.display='block';
- }else{
-  audio.pause();audio.removeAttribute('src');audio.load();audio.style.display='none';
-  video.src=item.url;video.style.display='block';
- }
- volume(deck);
+const item=library[index];
+const audio=document.getElementById('audio'+deck);
+const video=document.getElementById('video'+deck);
+
+document.getElementById('name'+deck).textContent=item.name;
+
+if(item.type==='audio'||item.type==='sample'){
+video.pause();
+video.removeAttribute('src');
+video.style.display='none';
+audio.src=item.url;
+audio.style.display='block';
+}else{
+audio.pause();
+audio.removeAttribute('src');
+audio.style.display='none';
+video.src=item.url;
+video.style.display='block';
 }
+
+crossfade();
+}
+
 function play(n){
- const a=document.getElementById('audio'+n);
- const v=document.getElementById('video'+n);
- const el=a.src?a:v;
- if(el.src)el.play();
+const audio=document.getElementById('audio'+n);
+const video=document.getElementById('video'+n);
+const element=audio.src?audio:video;
+if(element.src)element.play();
 }
+
 function pause(n){
- document.getElementById('audio'+n).pause();
- document.getElementById('video'+n).pause();
+document.getElementById('audio'+n).pause();
+document.getElementById('video'+n).pause();
 }
+
 function stop(n){
- pause(n);
- ['audio','video'].forEach(t=>{
-  const el=document.getElementById(t+n);
-  el.currentTime=0;
- });
+pause(n);
+['audio','video'].forEach(type=>{
+const element=document.getElementById(type+n);
+element.currentTime=0;
+});
 }
-function volume(n){
- const value=Number(document.getElementById('vol'+n).value);
- document.getElementById('audio'+n).volume=value;
- document.getElementById('video'+n).volume=value;
- mix();
+
+function crossfade(){
+const value=Number(document.getElementById('cross').value);
+const master=Number(document.getElementById('master').value);
+
+[1,2].forEach(n=>{
+const side=n===1?1-value:value;
+const volume=Number(document.getElementById('vol'+n).value);
+document.getElementById('audio'+n).volume=side*volume*master;
+document.getElementById('video'+n).volume=side*volume*master;
+});
 }
-function mix(){
- const x=Number(document.getElementById('cross').value)/100;
- document.getElementById('audio1').volume=Number(document.getElementById('vol1').value)*(1-x);
- document.getElementById('audio2').volume=Number(document.getElementById('vol2').value)*x;
- document.getElementById('video1').volume=Number(document.getElementById('vol1').value)*(1-x);
- document.getElementById('video2').volume=Number(document.getElementById('vol2').value)*x;
+
+function sync(source){
+const target=source===1?2:1;
+const a=document.getElementById('audio'+source);
+const b=document.getElementById('audio'+target);
+const v=document.getElementById('video'+source);
+const w=document.getElementById('video'+target);
+
+const first=a.src?a:v;
+const second=b.src?b:w;
+
+if(first.src&&second.src){
+second.currentTime=first.currentTime;
+}else{
+alert('Charge un fichier sur les deux decks.');
 }
-function sync(){
- alert('La synchronisation BPM sera ajoutée dans la prochaine étape.');
 }
 </script>
-</body>
-</html>
 
-HTML
+</body>
+ </html>
+ 
