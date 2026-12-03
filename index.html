@@ -61,7 +61,18 @@ align-items:center;
 justify-content:center;
 box-shadow:0 0 15px #5425a5;
 }
+.disc.playing{
+animation:rotationVinyle 2s linear infinite;
+}
 
+@keyframes rotationVinyle{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+        }
 .center{
 width:62px;
 height:62px;
@@ -216,7 +227,25 @@ h2{font-size:14px}
 
 <script>
 let library=[];
+[1,2].forEach(n=>{
+const disc=document.querySelectorAll('.deck')[n-1].querySelector('.disc');
 
+['audio','video'].forEach(type=>{
+const media=document.getElementById(type+n);
+
+media.addEventListener('play',()=>{
+disc.classList.add('playing');
+});
+
+media.addEventListener('pause',()=>{
+disc.classList.remove('playing');
+});
+
+media.addEventListener('ended',()=>{
+disc.classList.remove('playing');
+});
+});
+});
 function addFiles(input,type){
 for(const file of input.files){
 library.push({
