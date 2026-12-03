@@ -316,7 +316,7 @@ const master=Number(document.getElementById('master').value);
 const side=n===1?1-value:value;
 const volume=Number(document.getElementById('vol'+n).value);
 document.getElementById('video'+n).volume=side*volume*master;
-});
+});}
 function sync(source){
   const target = source === 1 ? 2 : 1;
 
@@ -349,7 +349,8 @@ function sync(source){
   } else {
     second.addEventListener('canplay', start, { once: true });
     second.load();
- }
+  }
+}
 </script>
 
 </body>
