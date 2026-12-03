@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -49,10 +48,20 @@ text-align:center;
 
 .deck{text-align:center}
 
+.turntable{
+position:relative;
+width:190px;
+height:170px;
+margin:12px auto;
+}
+
 .disc{
+position:absolute;
+left:0;
+top:12px;
 width:145px;
 height:145px;
-margin:12px auto;
+margin:0;
 border-radius:50%;
 background:repeating-radial-gradient(circle,#111 0,#111 9px,#292929 10px,#171717 19px);
 border:4px solid #8b42ff;
@@ -61,24 +70,63 @@ align-items:center;
 justify-content:center;
 box-shadow:0 0 15px #5425a5;
 }
+
 .disc.playing{
 animation:rotationVinyle 2s linear infinite;
 }
 
 @keyframes rotationVinyle{
-from{
-transform:rotate(0deg);
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
 }
-to{
-transform:rotate(360deg);
-}
-        }
+
 .center{
 width:62px;
 height:62px;
 border-radius:50%;
 background:#090b13 url('file_00000000a5848210804f6cb830823f44.png') center/cover no-repeat;
 border:2px solid #54caff;
+}
+
+.tonearm-base{
+position:absolute;
+right:3px;
+top:20px;
+width:22px;
+height:22px;
+border-radius:50%;
+background:radial-gradient(circle,#aaa,#333 65%,#111);
+border:2px solid #888;
+z-index:3;
+}
+
+.tonearm{
+position:absolute;
+right:13px;
+top:37px;
+width:75px;
+height:6px;
+background:linear-gradient(#ddd,#555);
+border-radius:8px;
+transform-origin:right center;
+transform:rotate(-30deg);
+transition:transform 0.7s ease;
+z-index:4;
+}
+
+.tonearm.active{
+transform:rotate(-8deg);
+}
+
+.tonearm .needle{
+position:absolute;
+left:-3px;
+bottom:-5px;
+width:8px;
+height:10px;
+background:#ddd;
+border-radius:2px;
+border-bottom:3px solid #54caff;
 }
 
 button{
@@ -135,11 +183,38 @@ overflow:auto;
 }
 
 @media(max-width:600px){
-main{grid-template-columns:1fr 1fr;padding:6px;gap:6px}
+main{
+grid-template-columns:1fr 1fr;
+padding:6px;
+gap:6px;
+}
+
 .panel{padding:7px}
-.disc{width:110px;height:110px}
-.center{width:52px;height:52px}
-button{padding:7px 8px;font-size:11px}
+
+.turntable{
+width:155px;
+height:140px;
+}
+
+.disc{
+width:110px;
+height:110px;
+}
+
+.center{
+width:52px;
+height:52px;
+}
+
+.tonearm{
+width:65px;
+}
+
+button{
+padding:7px 8px;
+font-size:11px;
+}
+
 h2{font-size:14px}
 }
 </style>
@@ -156,44 +231,79 @@ h2{font-size:14px}
 
 <section class="panel deck">
 <h2>DECK 1 / A</h2>
-<div class="disc"><div class="center"></div></div>
+
+<div class="turntable">
+<div class="disc">
+<div class="center"></div>
+</div>
+
+<div class="tonearm">
+<span class="needle"></span>
+</div>
+
+<div class="tonearm-base"></div>
+</div>
+
 <div id="name1">Aucun fichier chargé</div>
+
 <audio id="audio1" controls style="width:100%;display:none"></audio>
 <video id="video1" controls></video>
+
 <br>
+
 <button onclick="play(1)">▶ LECTURE</button>
 <button onclick="pause(1)">⏸ PAUSE</button>
 <button onclick="stop(1)">⏹ STOP</button>
 <button onclick="sync(1)">SYNC A → B</button>
+
 <label>Volume Deck 1</label>
 <input id="vol1" type="range" min="0" max="1" step="0.01" value="1" oninput="crossfade()">
 </section>
 
 <section class="panel deck">
 <h2>DECK 2 / B</h2>
-<div class="disc"><div class="center"></div></div>
+
+<div class="turntable">
+<div class="disc">
+<div class="center"></div>
+</div>
+
+<div class="tonearm">
+<span class="needle"></span>
+</div>
+
+<div class="tonearm-base"></div>
+</div>
+
 <div id="name2">Aucun fichier chargé</div>
+
 <audio id="audio2" controls style="width:100%;display:none"></audio>
 <video id="video2" controls></video>
+
 <br>
+
 <button onclick="play(2)">▶ LECTURE</button>
 <button onclick="pause(2)">⏸ PAUSE</button>
 <button onclick="stop(2)">⏹ STOP</button>
 <button onclick="sync(2)">SYNC B → A</button>
+
 <label>Volume Deck 2</label>
 <input id="vol2" type="range" min="0" max="1" step="0.01" value="1" oninput="crossfade()">
 </section>
 
 <section class="panel mixer">
 <h2>🎚️ TABLE DE MIXAGE EVA DJ</h2>
+
 <label>Crossfader Deck A / Deck B</label>
 <input id="cross" type="range" min="0" max="1" step="0.01" value="0.5" oninput="crossfade()">
+
 <label>Volume général</label>
 <input id="master" type="range" min="0" max="1" step="0.01" value="1" oninput="crossfade()">
 </section>
 
 <section class="panel import">
 <h2>📂 IMPORTATION</h2>
+
 <button onclick="document.getElementById('music').click()">🎵 IMPORTER AUDIO</button>
 <button onclick="document.getElementById('videos').click()">🎬 IMPORTER VIDÉO</button>
 <button onclick="document.getElementById('samples').click()">🥁 IMPORTER SAMPLES</button>
@@ -207,34 +317,45 @@ h2{font-size:14px}
 
 <section class="panel library">
 <h2>📁 BIBLIOTHÈQUE EVA DJ</h2>
+
 <button onclick="show('all')">TOUS</button>
 <button onclick="show('audio')">🎵 MUSIQUES</button>
 <button onclick="show('video')">🎬 VIDÉOS</button>
 <button onclick="show('sample')">🥁 SAMPLES</button>
+
 <div id="files"><small>Aucun fichier importé.</small></div>
 </section>
 
 <section class="panel">
 <h2>🎛️ OUTILS DJ</h2>
+
 <button onclick="alert('Le moteur BPM automatique sera ajouté dans une prochaine version.')">BPM AUTO</button>
 <button onclick="alert('Les stems Vocals, Drums, Bass, Melody et Instrumental seront ajoutés avec un moteur de séparation audio.')">STEMS</button>
 <button onclick="alert('Le sampler avancé sera ajouté dans une prochaine version.')">SAMPLER</button>
 <button onclick="alert('Les effets audio avancés seront ajoutés dans une prochaine version.')">EFFETS DJ</button>
+
 <p><small>Modules avancés en préparation.</small></p>
 </section>
 
 </main>
 
 <script>
+
 let library=[];
+
+/* ANIMATION DES VINYLES ET BRAS DE LECTURE */
+
 [1,2].forEach(n=>{
-const disc=document.querySelectorAll('.deck')[n-1].querySelector('.disc');
+const deck=document.querySelectorAll('.deck')[n-1];
+const disc=deck.querySelector('.disc');
+const tonearm=deck.querySelector('.tonearm');
 
 ['audio','video'].forEach(type=>{
 const media=document.getElementById(type+n);
 
 media.addEventListener('play',()=>{
 disc.classList.add('playing');
+tonearm.classList.add('active');
 });
 
 media.addEventListener('pause',()=>{
@@ -243,9 +364,13 @@ disc.classList.remove('playing');
 
 media.addEventListener('ended',()=>{
 disc.classList.remove('playing');
+tonearm.classList.remove('active');
 });
 });
 });
+
+/* IMPORTATION DES FICHIERS */
+
 function addFiles(input,type){
 for(const file of input.files){
 library.push({
@@ -255,9 +380,12 @@ url:URL.createObjectURL(file),
 name:file.name
 });
 }
+
 show('all');
 input.value='';
 }
+
+/* AFFICHAGE DE LA BIBLIOTHEQUE */
 
 function show(filter){
 const box=document.getElementById('files');
@@ -293,6 +421,8 @@ box.appendChild(div);
 });
 }
 
+/* CHARGEMENT DANS UNE PLATINE */
+
 function loadFile(index,deck){
 const item=library[index];
 const audio=document.getElementById('audio'+deck);
@@ -304,12 +434,14 @@ if(item.type==='audio'||item.type==='sample'){
 video.pause();
 video.removeAttribute('src');
 video.style.display='none';
+
 audio.src=item.url;
 audio.style.display='block';
 }else{
 audio.pause();
 audio.removeAttribute('src');
 audio.style.display='none';
+
 video.src=item.url;
 video.style.display='block';
 }
@@ -317,25 +449,43 @@ video.style.display='block';
 crossfade();
 }
 
+/* LECTURE */
+
 function play(n){
 const audio=document.getElementById('audio'+n);
 const video=document.getElementById('video'+n);
 const element=audio.src?audio:video;
-if(element.src)element.play();
+
+if(element.src){
+element.play().catch(()=>{});
 }
+}
+
+/* PAUSE */
 
 function pause(n){
 document.getElementById('audio'+n).pause();
 document.getElementById('video'+n).pause();
 }
 
+/* STOP */
+
 function stop(n){
 pause(n);
+
+document.querySelectorAll('.deck')[n-1]
+.querySelector('.tonearm').classList.remove('active');
+
 ['audio','video'].forEach(type=>{
 const element=document.getElementById(type+n);
+
+if(element.src){
 element.currentTime=0;
+}
 });
 }
+
+/* CROSSFADER AUDIO ET VIDEO */
 
 function crossfade(){
 const value=Number(document.getElementById('cross').value);
@@ -344,44 +494,51 @@ const master=Number(document.getElementById('master').value);
 [1,2].forEach(n=>{
 const side=n===1?1-value:value;
 const volume=Number(document.getElementById('vol'+n).value);
-document.getElementById('video'+n).volume=side*volume*master;
-});}
-function sync(source){
-  const target = source === 1 ? 2 : 1;
+const finalVolume=side*volume*master;
 
-  const getMedia = (deck) => {
-    const audio = document.getElementById('audio' + deck);
-    const video = document.getElementById('video' + deck);
-
-    if (audio.getAttribute('src')) return audio;
-    if (video.getAttribute('src')) return video;
-
-    return null;
-  };
-
-  const first = getMedia(source);
-  const second = getMedia(target);
-
-  if (!first || !second) return;
-  if (first.paused) return;
-
-  second.pause();
-  second.currentTime = 0;
-  second.playbackRate = 1;
-
-  const start = () => {
-    second.play().catch(() => {});
-  };
-
-  if (second.readyState >= 2) {
-    start();
-  } else {
-    second.addEventListener('canplay', start, { once: true });
-    second.load();
-  }
+document.getElementById('audio'+n).volume=finalVolume;
+document.getElementById('video'+n).volume=finalVolume;
+});
 }
+
+/* SYNC - VERSION SIMPLE ACTUELLE */
+
+function sync(source){
+const target=source===1?2:1;
+
+const getMedia=(deck)=>{
+const audio=document.getElementById('audio'+deck);
+const video=document.getElementById('video'+deck);
+
+if(audio.getAttribute('src'))return audio;
+if(video.getAttribute('src'))return video;
+
+return null;
+};
+
+const first=getMedia(source);
+const second=getMedia(target);
+
+if(!first||!second)return;
+if(first.paused)return;
+
+second.pause();
+second.currentTime=0;
+second.playbackRate=1;
+
+const start=()=>{
+second.play().catch(()=>{});
+};
+
+if(second.readyState>=2){
+start();
+}else{
+second.addEventListener('canplay',start,{once:true});
+second.load();
+}
+}
+
 </script>
 
 </body>
- </html>
- 
+        </html>
