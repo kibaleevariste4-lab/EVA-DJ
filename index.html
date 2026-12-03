@@ -317,39 +317,38 @@ const side=n===1?1-value:value;
 const volume=Number(document.getElementById('vol'+n).value);
 document.getElementById('video'+n).volume=side*volume*master;
 });
-}
 function sync(source){
-const target=source===1?2:1;
+  const target = source === 1 ? 2 : 1;
 
-const a=document.getElementById('audio'+source);
-const b=document.getElementById('audio'+target);
-const v=document.getElementById('video'+source);
-const w=document.getElementById('video'+target);
+  const getMedia = (deck) => {
+    const audio = document.getElementById('audio' + deck);
+    const video = document.getElementById('video' + deck);
 
-const first=a.src?a:v;
-const second=b.src?b:w;
+    if (audio.getAttribute('src')) return audio;
+    if (video.getAttribute('src')) return video;
 
-if(!first.src||!second.src){
-alert('Charge un fichier sur les deux decks.');
-return;
-}
+    return null;
+  };
 
-if(!first.paused){
-second.currentTime=first.currentTime;
-}
+  const first = getMedia(source);
+  const second = getMedia(target);
 
-const masterBPM=Number(document.getElementById('bpm'+source)?.value);
-const targetBPM=Number(document.getElementById('bpm'+target)?.value);
+  if (!first || !second) return;
+  if (first.paused) return;
 
-if(masterBPM>0&&targetBPM>0){
-const rate=masterBPM/targetBPM;
+  second.pause();
+  second.currentTime = 0;
+  second.playbackRate = 1;
 
-if(rate>=0.8&&rate<=1.2){
-second.playbackRate=rate;
-}
-}
+  const start = () => {
+    second.play().catch(() => {});
+  };
 
-alert('Synchronisation effectuée. Vérifie le résultat à l’écoute.');
+  if (second.readyState >= 2) {
+    start();
+  } else {
+    second.addEventListener('canplay', start, { once: true });
+    second.load();
  }
 </script>
 
