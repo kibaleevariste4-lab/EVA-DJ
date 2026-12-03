@@ -315,8 +315,9 @@ const master=Number(document.getElementById('master').value);
 [1,2].forEach(n=>{
 const side=n===1?1-value:value;
 const volume=Number(document.getElementById('vol'+n).value);
-document.getElementById('audio'+n).volume=side*volume*master;
-document.getElementById('video'+n).                                                                                         
+document.getElementById('video'+n).volume=side*volume*master;
+});
+}
 function sync(source){
 const target=source===1?2:1;
 
