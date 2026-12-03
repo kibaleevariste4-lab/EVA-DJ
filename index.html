@@ -316,12 +316,10 @@ const master=Number(document.getElementById('master').value);
 const side=n===1?1-value:value;
 const volume=Number(document.getElementById('vol'+n).value);
 document.getElementById('audio'+n).volume=side*volume*master;
-document.getElementById('video'+n).volume=side*volume*master;
-});
-}
-
+document.getElementById('video'+n).                                                                                         
 function sync(source){
 const target=source===1?2:1;
+
 const a=document.getElementById('audio'+source);
 const b=document.getElementById('audio'+target);
 const v=document.getElementById('video'+source);
@@ -330,12 +328,28 @@ const w=document.getElementById('video'+target);
 const first=a.src?a:v;
 const second=b.src?b:w;
 
-if(first.src&&second.src){
-second.currentTime=first.currentTime;
-}else{
+if(!first.src||!second.src){
 alert('Charge un fichier sur les deux decks.');
+return;
+}
+
+if(!first.paused){
+second.currentTime=first.currentTime;
+}
+
+const masterBPM=Number(document.getElementById('bpm'+source)?.value);
+const targetBPM=Number(document.getElementById('bpm'+target)?.value);
+
+if(masterBPM>0&&targetBPM>0){
+const rate=masterBPM/targetBPM;
+
+if(rate>=0.8&&rate<=1.2){
+second.playbackRate=rate;
 }
 }
+
+alert('Synchronisation effectuée. Vérifie le résultat à l’écoute.');
+ }
 </script>
 
 </body>
