@@ -503,40 +503,35 @@ document.getElementById('video'+n).volume=finalVolume;
 
 /* SYNC - VERSION SIMPLE ACTUELLE */
 
+
 function sync(source){
-const target=source===1?2:1;
+  const target = source === 1 ? 2 : 1;
 
-const getMedia=(deck)=>{
-const audio=document.getElementById('audio'+deck);
-const video=document.getElementById('video'+deck);
+  const getMedia = (deck) => {
+    const audio = document.getElementById('audio' + deck);
+    const video = document.getElementById('video' + deck);
 
-if(audio.getAttribute('src'))return audio;
-if(video.getAttribute('src'))return video;
+    if(audio.getAttribute('src')) return audio;
+    if(video.getAttribute('src')) return video;
 
-return null;
-};
+    return null;
+  };
 
-const first=getMedia(source);
-const second=getMedia(target);
+  const first = getMedia(source);
+  const second = getMedia(target);
 
-if(!first||!second)return;
-if(first.paused)return;
+  if(!first || !second) return;
+  if(first.paused) return;
 
-second.pause();
-second.currentTime=0;
-second.playbackRate=1;
+  // Ne pas redemarrer le morceau
+  // Ne pas modifier sa position actuelle
+  second.playbackRate = first.playbackRate;
 
-const start=()=>{
-second.play().catch(()=>{});
-};
-
-if(second.readyState>=2){
-start();
-}else{
-second.addEventListener('canplay',start,{once:true});
-second.load();
-}
-}
+  if(second.paused){
+    second.play().catch(()=>{});
+  }
+ }
+        
 
 </script>
 
