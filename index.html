@@ -2,252 +2,198 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080b14">
+<meta name="description" content="EVA DJ - double platine et mixeur">
 <title>EVA DJ</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#080b14;--panel:#131a2a;--panel2:#1b2540;--blue:#54caff;--green:#48e0a4;--red:#ff6378;--muted:#9aa8c5}
-body{margin:0;background:radial-gradient(circle at top,#17223a 0,#080b14 55%);color:#fff;font-family:Arial,sans-serif}
-header{padding:16px 10px;text-align:center;background:#101727;border-bottom:1px solid #344363}
-header h1{margin:0;color:var(--blue);letter-spacing:3px;font-size:25px}
-header p{margin:5px 0 0;color:var(--muted);font-size:12px}
-main{max-width:1100px;margin:auto;padding:12px}
+:root{--bg:#080b14;--panel:#131a2a;--panel2:#1b2540;--blue:#54caff;--green:#48e0a4;--red:#ff6378;--muted:#9aa8c5;--gold:#f4c96b}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(circle at top,#17223a 0,#080b14 58%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:12px 10px;text-align:center;background:#101727;border-bottom:1px solid #344363;position:relative}
+header h1{margin:0;color:var(--blue);letter-spacing:4px;font-size:25px}
+header p{margin:5px 0 0;color:var(--muted);font-size:11px;letter-spacing:1px}
+main{max-width:1200px;margin:auto;padding:10px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
+.topbar span{font-size:11px;color:var(--muted)}
 .deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.deck{background:linear-gradient(160deg,#1a2540,#101625);border:1px solid #344363;border-radius:16px;padding:12px;box-shadow:0 8px 25px #0008;min-width:0}
-.deck h2{margin:0 0 10px;text-align:center;color:var(--blue);font-size:17px;letter-spacing:1px}
-.disc-wrap{display:flex;justify-content:center;align-items:center;min-height:170px}
-.disc{width:150px;height:150px;border-radius:50%;border:5px solid #39445c;background:repeating-radial-gradient(circle,#08090d 0 5px,#252a35 6px 8px,#090b11 9px 13px);position:relative;box-shadow:0 0 18px #000b;touch-action:none;user-select:none}
-.disc:before{content:"";position:absolute;inset:43px;border-radius:50%;background:radial-gradient(circle,#54caff 0 5px,#17243b 6px 22px,#080b14 23px);border:2px solid #a8dfff}
+.deck{background:linear-gradient(160deg,#1a2540,#101625);border:1px solid #344363;border-radius:16px;padding:11px;box-shadow:0 8px 25px #0008;min-width:0;position:relative}
+.deck h2{margin:0 0 6px;text-align:center;color:var(--blue);font-size:16px;letter-spacing:1px}
+.platter-area{display:flex;justify-content:center;align-items:center;position:relative;min-height:158px}
+.disc{width:142px;height:142px;border-radius:50%;border:5px solid #39445c;background:repeating-radial-gradient(circle,#08090d 0 5px,#252a35 6px 8px,#090b11 9px 13px);position:relative;box-shadow:0 0 18px #000b;touch-action:none;user-select:none;cursor:grab}
+.disc:before{content:"";position:absolute;inset:39px;border-radius:50%;background:radial-gradient(circle,#54caff 0 4px,#17243b 5px 20px,#080b14 21px);border:2px solid #a8dfff}
+.disc:after{content:"EVA DJ";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:10px;font-weight:bold;letter-spacing:1px;text-shadow:0 1px 3px #000;pointer-events:none}
 .disc.playing{animation:spin 1.8s linear infinite}
+.disc.scratching{animation:none;cursor:grabbing}
 @keyframes spin{to{transform:rotate(360deg)}}
-.tonearm{position:absolute;width:9px;height:78px;background:linear-gradient(90deg,#777,#eee,#777);border-radius:8px;right:calc(50% - 100px);top:32px;transform:rotate(25deg);transform-origin:top center;z-index:2;box-shadow:0 0 5px #000}
-.tonearm:before{content:"";position:absolute;top:-7px;left:-5px;width:19px;height:19px;border-radius:50%;background:#b9c5d8;border:3px solid #4e5c76}
-.track{font-size:12px;color:#c5d1e8;text-align:center;min-height:18px;overflow-wrap:anywhere;margin:4px 0 8px}
-input[type=file]{width:100%;font-size:12px;color:var(--muted);margin:4px 0 8px}
-audio,video{width:100%;max-height:120px;margin:4px 0;background:#000;border-radius:8px}
-.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:7px 0}
-button{background:linear-gradient(#354665,#202d49);color:#fff;border:1px solid #61759b;border-radius:9px;padding:10px 12px;font-weight:bold;font-size:12px;cursor:pointer;min-height:38px}
+.tonearm{position:absolute;width:8px;height:69px;background:linear-gradient(90deg,#777,#eee,#777);border-radius:8px;right:calc(50% - 95px);top:23px;transform:rotate(25deg);transform-origin:top center;z-index:2;box-shadow:0 0 5px #000}
+.tonearm:before{content:"";position:absolute;top:-7px;left:-5px;width:18px;height:18px;border-radius:50%;background:#b9c5d8;border:3px solid #4e5c76}
+.track{font-size:12px;color:#c5d1e8;text-align:center;min-height:18px;overflow-wrap:anywhere;margin:3px 0 6px}
+input[type=file]{width:100%;font-size:12px;color:var(--muted);margin:4px 0 6px}
+audio,video{width:100%;max-height:100px;margin:4px 0;background:#000;border-radius:8px}
+video[hidden],audio[hidden]{display:none}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:6px 0}
+button{background:linear-gradient(#354665,#202d49);color:#fff;border:1px solid #61759b;border-radius:8px;padding:9px 10px;font-weight:bold;font-size:11px;cursor:pointer;min-height:36px}
 button:active{transform:scale(.97)}
 button.primary{background:linear-gradient(#087fb4,#07577f);border-color:#65d6ff}
 button.green{background:linear-gradient(#168d68,#10563f);border-color:#5ce7b2}
 button.red{background:linear-gradient(#a93850,#652438);border-color:#ff8496}
+button.gold{background:linear-gradient(#80601c,#4b3812);border-color:#f4c96b}
 button:disabled{opacity:.45}
-.bpm-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0}
-.bpm-row label{font-size:12px;color:var(--muted)}
-input[type=number]{width:76px;background:#080e1b;color:#fff;border:1px solid #53658b;border-radius:7px;padding:8px;text-align:center}
-input[type=range]{width:100%;accent-color:var(--blue)}
-.small{font-size:11px;color:var(--muted);text-align:center}
-.mixer{margin-top:14px;padding:14px;background:#111a2b;border:1px solid #344363;border-radius:14px}
-.mixer h2{text-align:center;margin:0 0 12px;font-size:16px;color:var(--blue)}
-.mix-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.mix-control label{display:block;text-align:center;font-size:12px;color:var(--muted);margin-bottom:5px}
-.sync-panel{margin-top:12px;padding:12px;background:#101a2c;border:1px solid #3d5277;border-radius:12px;text-align:center}
-.sync-panel h3{margin:0 0 8px;color:var(--green);font-size:15px}
-.status{font-size:12px;min-height:18px;color:#d8e4fa;margin-top:7px}
-.library{margin-top:12px;padding:12px;background:#111a2b;border:1px solid #344363;border-radius:12px}
-.library h3{margin:0 0 8px;font-size:14px;color:var(--blue)}
-#libraryList{font-size:12px;color:#c5d1e8;line-height:1.7;overflow-wrap:anywhere}
-footer{text-align:center;padding:18px;color:#65748f;font-size:11px}
-@media(max-width:650px){main{padding:8px}.deck-grid{grid-template-columns:1fr}.deck{padding:10px}.disc-wrap{min-height:160px}.disc{width:140px;height:140px}.tonearm{right:calc(50% - 94px)}button{padding:9px 10px}}
+.bpm-row{display:flex;align-items:center;justify-content:center;gap:7px;margin:6px 0}
+.bpm-row label,.mix-control label{font-size:11px;color:var(--muted)}
+input[type=number]{width:70px;background:#080e1b;color:#fff;border:1px solid #53658b;border-radius:7px;padding:7px;text-align:center}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:20px}
+.small{font-size:10px;color:var(--muted);text-align:center;line-height:1.45}
+.mixer,.sync-panel,.library,.effects{margin-top:12px;padding:12px;background:#111a2b;border:1px solid #344363;border-radius:13px}
+.mixer h2,.sync-panel h3,.library h3,.effects h3{text-align:center;margin:0 0 10px;font-size:15px;color:var(--blue)}
+.mix-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mix-control label{display:block;text-align:center;margin-bottom:4px}
+.cross-label{text-align:center!important;margin-top:10px}
+.sync-panel{text-align:center}
+.sync-panel h3{color:var(--green)}
+.status{font-size:11px;min-height:17px;color:#d8e4fa;margin-top:7px}
+.effect-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.effect-grid button{width:100%}
+.eq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.eq{background:#0b1220;border-radius:9px;padding:8px}
+.eq strong{display:block;text-align:center;font-size:11px;color:var(--blue);margin-bottom:4px}
+.library h3{text-align:left}
+#libraryList{font-size:11px;color:#c5d1e8;line-height:1.7;overflow-wrap:anywhere}
+.library-item{padding:5px 0;border-bottom:1px solid #293751}
+footer{text-align:center;padding:15px;color:#65748f;font-size:10px}
+#splash{position:fixed;inset:0;background:radial-gradient(circle,#1a3152,#060911 72%);z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .5s}
+#splash h1{font-size:38px;letter-spacing:8px;color:var(--blue);text-shadow:0 0 25px #168dce;margin:0}
+#splash p{color:#c5d1e8;font-size:11px;letter-spacing:3px}
+#splash.hide{opacity:0;pointer-events:none}
+@media(max-width:650px){
+ main{padding:7px}.deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .deck{padding:7px;border-radius:11px}.deck h2{font-size:13px}
+ .platter-area{min-height:118px}.disc{width:min(28vw,118px);height:min(28vw,118px);min-width:90px;min-height:90px}
+ .disc:before{inset:29px}.tonearm{height:56px;right:calc(50% - 78px);top:18px}
+ button{padding:7px 6px;font-size:10px;min-height:33px}
+ .track{font-size:10px}.mix-row{gap:9px}.effect-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .effect-grid button{font-size:9px;padding:6px 2px}.bpm-row{gap:4px}.bpm-row label{font-size:10px}
+ input[type=number]{width:57px;padding:6px;font-size:11px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ header{padding:6px}header h1{font-size:19px}header p{display:none}
+ main{padding:6px}.deck-grid{gap:8px}.deck{padding:7px}
+ .platter-area{min-height:105px}.disc{width:94px;height:94px}.disc:before{inset:25px}
+ .tonearm{height:47px;right:calc(50% - 67px);top:12px}
+ audio,video{max-height:65px}.mixer,.sync-panel,.library,.effects{padding:8px;margin-top:8px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>EVA DJ</h1>
-<p>DOUBLE PLATINE • MIXER • BEAT SYNC</p>
-</header>
+<div id="splash"><h1>EVA DJ</h1><p>DOUBLE PLATINE • MIX YOUR SOUND</p></div>
+<header><h1>EVA DJ</h1><p>DOUBLE PLATINE • MIXER • BEAT SYNC</p></header>
 <main>
+<div class="topbar"><span>MODE DJ • A / B</span><button onclick="toggleFullscreen()">⛶ PLEIN ÉCRAN</button></div>
 <div class="deck-grid">
 <section class="deck" id="deckA">
 <h2>PLATINE A</h2>
-<div class="disc-wrap"><div class="disc" id="discA" aria-label="Disque A"></div><div class="tonearm"></div></div>
+<div class="platter-area"><div class="disc" id="discA" aria-label="Disque A"></div><div class="tonearm"></div></div>
 <div class="track" id="nameA">Aucun morceau chargé</div>
 <input type="file" id="fileA" accept="audio/*,video/*">
-<audio id="audioA" controls preload="metadata"></audio>
-<video id="videoA" controls playsinline preload="metadata" hidden></video>
-<div class="bpm-row"><label for="bpmA">BPM A</label><input id="bpmA" type="number" min="40" max="240" step="0.1" value="120"></div>
-<div class="controls">
-<button class="green" onclick="playDeck('A')">▶ LIRE</button>
-<button onclick="pauseDeck('A')">Ⅱ PAUSE</button>
-<button class="red" onclick="stopDeck('A')">■ STOP</button>
-</div>
+<audio id="audioA" controls preload="metadata"></audio><video id="videoA" controls playsinline preload="metadata" hidden></video>
+<div class="bpm-row"><label for="bpmA">BPM</label><input id="bpmA" type="number" min="40" max="240" step="0.1" value="120"><label for="pitchA">PITCH</label><input id="pitchA" type="range" min="-16" max="16" step="0.1" value="0" style="max-width:85px"></div>
+<div class="controls"><button class="green" onclick="playDeck('A')">▶ LIRE</button><button onclick="pauseDeck('A')">Ⅱ PAUSE</button><button class="red" onclick="stopDeck('A')">■ STOP</button><button class="gold" onclick="setCue('A')">CUE</button><button onclick="returnCue('A')">RETOUR CUE</button></div>
+<div class="small" id="cueLabelA">CUE : non défini</div>
 </section>
 <section class="deck" id="deckB">
 <h2>PLATINE B</h2>
-<div class="disc-wrap"><div class="disc" id="discB" aria-label="Disque B"></div><div class="tonearm"></div></div>
+<div class="platter-area"><div class="disc" id="discB" aria-label="Disque B"></div><div class="tonearm"></div></div>
 <div class="track" id="nameB">Aucun morceau chargé</div>
 <input type="file" id="fileB" accept="audio/*,video/*">
-<audio id="audioB" controls preload="metadata"></audio>
-<video id="videoB" controls playsinline preload="metadata" hidden></video>
-<div class="bpm-row"><label for="bpmB">BPM B</label><input id="bpmB" type="number" min="40" max="240" step="0.1" value="120"></div>
-<div class="controls">
-<button class="green" onclick="playDeck('B')">▶ LIRE</button>
-<button onclick="pauseDeck('B')">Ⅱ PAUSE</button>
-<button class="red" onclick="stopDeck('B')">■ STOP</button>
-</div>
+<audio id="audioB" controls preload="metadata"></audio><video id="videoB" controls playsinline preload="metadata" hidden></video>
+<div class="bpm-row"><label for="bpmB">BPM</label><input id="bpmB" type="number" min="40" max="240" step="0.1" value="120"><label for="pitchB">PITCH</label><input id="pitchB" type="range" min="-16" max="16" step="0.1" value="0" style="max-width:85px"></div>
+<div class="controls"><button class="green" onclick="playDeck('B')">▶ LIRE</button><button onclick="pauseDeck('B')">Ⅱ PAUSE</button><button class="red" onclick="stopDeck('B')">■ STOP</button><button class="gold" onclick="setCue('B')">CUE</button><button onclick="returnCue('B')">RETOUR CUE</button></div>
+<div class="small" id="cueLabelB">CUE : non défini</div>
 </section>
 </div>
-
 <section class="mixer">
 <h2>MIXER</h2>
 <div class="mix-row">
 <div class="mix-control"><label for="volumeA">VOLUME A</label><input id="volumeA" type="range" min="0" max="1" step="0.01" value="1"></div>
 <div class="mix-control"><label for="volumeB">VOLUME B</label><input id="volumeB" type="range" min="0" max="1" step="0.01" value="1"></div>
 </div>
-<div class="mix-control" style="margin-top:12px"><label for="crossfader">CROSSFADER A ◀ ━━━━━ ▶ B</label><input id="crossfader" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+<div class="mix-control"><label class="cross-label" for="crossfader">CROSSFADER A ◀ ━━━━━ ▶ B</label><input id="crossfader" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+<div class="eq-grid">
+<div class="eq"><strong>ÉGALISEUR A</strong><label class="small">BASSES</label><input id="bassA" type="range" min="-12" max="12" value="0"><label class="small">AIGUS</label><input id="trebleA" type="range" min="-12" max="12" value="0"></div>
+<div class="eq"><strong>ÉGALISEUR B</strong><label class="small">BASSES</label><input id="bassB" type="range" min="-12" max="12" value="0"><label class="small">AIGUS</label><input id="trebleB" type="range" min="-12" max="12" value="0"></div>
+</div>
 </section>
-
 <section class="sync-panel">
 <h3>SYNCHRONISATION DES BATTEMENTS</h3>
-<div class="controls">
-<button class="primary" onclick="syncDeck('A','B')">SYNC A → B</button>
-<button class="primary" onclick="syncDeck('B','A')">SYNC B → A</button>
-<button class="red" onclick="stopSync()">ARRÊTER SYNC</button>
-</div>
-<div class="small">Entre le BPM de chaque morceau pour obtenir un meilleur résultat. Les deux morceaux doivent être chargés et en lecture.</div>
+<div class="controls"><button class="primary" onclick="syncDeck('A','B')">SYNC A → B</button><button class="primary" onclick="syncDeck('B','A')">SYNC B → A</button><button class="red" onclick="stopSync()">ARRÊTER SYNC</button></div>
+<div class="small">Saisis le BPM de chaque morceau. La synchronisation actuelle utilise les BPM saisis, pas une analyse automatique du rythme.</div>
 <div class="status" id="syncStatus">SYNC désactivé.</div>
 </section>
-
-<section class="library">
-<h3>BIBLIOTHÈQUE</h3>
-<div id="libraryList">Les morceaux chargés apparaîtront ici.</div>
+<section class="effects">
+<h3>MODULES DJ</h3>
+<div class="effect-grid">
+<button onclick="featureNotice('SAMPLER A')">SMP A</button><button onclick="featureNotice('SCRATCH A')">SCRT A</button><button onclick="featureNotice('STEMS A')">STEMS A</button><button onclick="featureNotice('CUE A')">CUE A</button>
+<button onclick="featureNotice('SAMPLER B')">SMP B</button><button onclick="featureNotice('SCRATCH B')">SCRT B</button><button onclick="featureNotice('STEMS B')">STEMS B</button><button onclick="featureNotice('CUE B')">CUE B</button>
+</div>
+<div class="small" style="margin-top:7px">Le scratch tactile est disponible directement sur chaque disque. Les modules Sampler et séparation STEMS nécessitent un développement audio supplémentaire.</div>
 </section>
+<section class="library"><h3>BIBLIOTHÈQUE</h3><div id="libraryList">Les morceaux chargés apparaîtront ici.</div></section>
 </main>
-<footer>EVA DJ • Version de test légère pour Android</footer>
-
+<footer>EVA DJ • Version de test • Compatible navigateur Android récent</footer>
 <script>
-const decks = {
- A:{audio:document.getElementById('audioA'),video:document.getElementById('videoA'),disc:document.getElementById('discA'),file:document.getElementById('fileA'),name:document.getElementById('nameA'),bpm:document.getElementById('bpmA'),volume:document.getElementById('volumeA')},
- B:{audio:document.getElementById('audioB'),video:document.getElementById('videoB'),disc:document.getElementById('discB'),file:document.getElementById('fileB'),name:document.getElementById('nameB'),bpm:document.getElementById('bpmB'),volume:document.getElementById('volumeB')}
+const decks={
+ A:{audio:document.getElementById('audioA'),video:document.getElementById('videoA'),disc:document.getElementById('discA'),file:document.getElementById('fileA'),name:document.getElementById('nameA'),bpm:document.getElementById('bpmA'),volume:document.getElementById('volumeA'),pitch:document.getElementById('pitchA'),cueLabel:document.getElementById('cueLabelA'),cue:null},
+ B:{audio:document.getElementById('audioB'),video:document.getElementById('videoB'),disc:document.getElementById('discB'),file:document.getElementById('fileB'),name:document.getElementById('nameB'),bpm:document.getElementById('bpmB'),volume:document.getElementById('volumeB'),pitch:document.getElementById('pitchB'),cueLabel:document.getElementById('cueLabelB'),cue:null}
 };
-let objectUrls={A:null,B:null};
-let syncTimer=null, syncSource=null, syncTarget=null, syncBaseRate=1;
-
-function mediaOf(id){
- const d=decks[id];
- if(!d.audio.hidden && d.audio.src) return d.audio;
- if(!d.video.hidden && d.video.src) return d.video;
- return null;
-}
-function setStatus(message){document.getElementById('syncStatus').textContent=message}
-function stopSync(message='SYNC désactivé.'){
- if(syncTimer){clearInterval(syncTimer);syncTimer=null}
- if(syncTarget){
-  const target=mediaOf(syncTarget);
-  if(target) target.playbackRate=1;
- }
- syncSource=null;syncTarget=null;syncBaseRate=1;
- setStatus(message);
-}
-Object.keys(decks).forEach(id=>{
- const d=decks[id];
- d.file.addEventListener('change',()=>{
-  const file=d.file.files && d.file.files[0];
-  if(!file)return;
-  stopSync('Morceau changé : relance la synchronisation après chargement.');
-  if(objectUrls[id])URL.revokeObjectURL(objectUrls[id]);
-  const url=URL.createObjectURL(file);
-  objectUrls[id]=url;
-  const isVideo=file.type.startsWith('video/');
-  d.audio.pause();d.video.pause();
-  d.audio.removeAttribute('src');d.video.removeAttribute('src');
-  d.audio.hidden=isVideo;d.video.hidden=!isVideo;
-  const media=isVideo?d.video:d.audio;
-  media.src=url;media.load();
-  d.name.textContent=file.name;
-  updateLibrary();
- });
- d.audio.addEventListener('play',()=>d.disc.classList.add('playing'));
- d.video.addEventListener('play',()=>d.disc.classList.add('playing'));
- ['pause','ended'].forEach(event=>{
-  d.audio.addEventListener(event,()=>{d.disc.classList.remove('playing');if(syncSource===id||syncTarget===id)stopSync('Lecture interrompue : SYNC arrêté.')});
-  d.video.addEventListener(event,()=>{d.disc.classList.remove('playing');if(syncSource===id||syncTarget===id)stopSync('Lecture interrompue : SYNC arrêté.')});
- });
- d.volume.addEventListener('input',()=>applyMixer());
-});
-function updateLibrary(){
- const names=Object.keys(decks).map(id=>decks[id].name.textContent).filter(x=>x!=='Aucun morceau chargé');
- document.getElementById('libraryList').textContent=names.length?names.join('  •  '):'Les morceaux chargés apparaîtront ici.';
-}
-function applyMixer(){
- const cross=Number(document.getElementById('crossfader').value);
- const a=decks.A,b=decks.B;
- const ma=mediaOf('A'),mb=mediaOf('B');
- if(ma)ma.volume=Number(a.volume.value)*(1-cross);
- if(mb)mb.volume=Number(b.volume.value)*cross;
-}
-document.getElementById('crossfader').addEventListener('input',applyMixer);
-function playDeck(id){
- const m=mediaOf(id);if(!m){setStatus('Charge d’abord un morceau sur la platine '+id+'.');return}
- m.play().catch(()=>setStatus('Lecture impossible. Appuie directement sur le bouton de lecture du lecteur.'));
-}
+let objectUrls={A:null,B:null},syncTimer=null,syncSource=null,syncTarget=null;
+function mediaOf(id){const d=decks[id];if(!d.audio.hidden&&d.audio.src)return d.audio;if(!d.video.hidden&&d.video.src)return d.video;return null}
+function setStatus(s){document.getElementById('syncStatus').textContent=s}
+function stopSync(message='SYNC désactivé.'){if(syncTimer){clearInterval(syncTimer);syncTimer=null}if(syncTarget){const t=mediaOf(syncTarget);if(t)t.playbackRate=1}syncSource=null;syncTarget=null;setStatus(message)}
+function updateLibrary(){const names=Object.keys(decks).filter(id=>decks[id].name.textContent!=='Aucun morceau chargé').map(id=>id+' : '+decks[id].name.textContent);document.getElementById('libraryList').textContent=names.length?names.join('  •  '):'Les morceaux chargés apparaîtront ici.'}
+function applyMixer(){const cross=Number(document.getElementById('crossfader').value);['A','B'].forEach(id=>{const m=mediaOf(id);if(m)m.volume=Number(decks[id].volume.value)*(id==='A'?1-cross:cross)})}
+function applyPitch(id){const d=decks[id],m=mediaOf(id);if(m){const base=syncTarget===id&&syncSource?m.playbackRate:1;m.playbackRate=Math.max(.5,Math.min(2,Math.pow(2,Number(d.pitch.value)/100))) ;}}
+function playDeck(id){const m=mediaOf(id);if(!m){setStatus('Charge d’abord un morceau sur la platine '+id+'.');return}m.play().catch(()=>setStatus('Lecture bloquée : utilise le bouton du lecteur.'))}
 function pauseDeck(id){const m=mediaOf(id);if(m)m.pause()}
 function stopDeck(id){const m=mediaOf(id);if(m){m.pause();try{m.currentTime=0}catch(e){}}}
-function beatPhase(media,bpm){
- const period=60/bpm;
- return ((media.currentTime%period)/period);
-}
-function signedPhaseError(sourcePhase,targetPhase){
- let e=sourcePhase-targetPhase;
- if(e>0.5)e-=1;
- if(e< -0.5)e+=1;
- return e;
-}
+function setCue(id){const m=mediaOf(id);if(!m){setStatus('Charge un morceau sur la platine '+id+'.');return}decks[id].cue=m.currentTime;decks[id].cueLabel.textContent='CUE : '+m.currentTime.toFixed(2)+' s';}
+function returnCue(id){const m=mediaOf(id);if(!m||decks[id].cue===null){setStatus('Définis d’abord un point CUE sur la platine '+id+'.');return}m.currentTime=decks[id].cue;m.play().catch(()=>{});}
+function beatPhase(m,bpm){const p=60/bpm;return((m.currentTime%p)/p)}
+function phaseError(a,b){let e=a-b;if(e>.5)e-=1;if(e<-.5)e+=1;return e}
 async function syncDeck(sourceId,targetId){
- stopSync('Préparation de la synchronisation…');
- const source=mediaOf(sourceId),target=mediaOf(targetId);
- if(!source||!target){setStatus('Charge un morceau sur les deux platines.');return}
- if(source.tagName!=='AUDIO'||target.tagName!=='AUDIO'){
-  setStatus('Pour le moment, le SYNC BPM fonctionne avec deux fichiers audio. La vidéo reste lisible séparément.');
-  return;
- }
- const bpmSource=Number(decks[sourceId].bpm.value),bpmTarget=Number(decks[targetId].bpm.value);
- if(!Number.isFinite(bpmSource)||!Number.isFinite(bpmTarget)||bpmSource<40||bpmSource>240||bpmTarget<40||bpmTarget>240){
-  setStatus('Vérifie les BPM : entre 40 et 240.');
-  return;
- }
- if(source.readyState<1||target.readyState<1){setStatus('Attends que les deux morceaux soient chargés.');return}
- if(source.paused){setStatus('Lance d’abord la platine '+sourceId+', puis appuie sur SYNC.');return}
+ stopSync('Préparation SYNC…');const s=mediaOf(sourceId),t=mediaOf(targetId);
+ if(!s||!t){setStatus('Charge un morceau sur les deux platines.');return}
+ if(s.tagName!=='AUDIO'||t.tagName!=='AUDIO'){setStatus('SYNC BPM disponible pour deux fichiers audio.');return}
+ const bs=Number(decks[sourceId].bpm.value),bt=Number(decks[targetId].bpm.value);
+ if(bs<40||bs>240||bt<40||bt>240){setStatus('BPM invalide : utilise une valeur entre 40 et 240.');return}
+ if(s.paused){setStatus('Lance d’abord la platine '+sourceId+'.');return}
+ if(s.readyState<1||t.readyState<1){setStatus('Attends le chargement des deux morceaux.');return}
  syncSource=sourceId;syncTarget=targetId;
- syncBaseRate=bpmSource/bpmTarget;
- target.playbackRate=syncBaseRate;
- try{
-  await target.play();
- }catch(e){
-  stopSync('Le navigateur a bloqué la lecture. Lance la platine cible puis réessaie.');
-  return;
- }
- // Aligne les phases de battement estimées, sans déplacer brutalement le morceau.
- const phaseError=signedPhaseError(beatPhase(source,bpmSource),beatPhase(target,bpmTarget));
- const targetPeriod=60/bpmTarget;
- try{
-  const adjusted=target.currentTime+(phaseError*targetPeriod);
-  if(Number.isFinite(adjusted)&&adjusted>=0&&(!Number.isFinite(target.duration)||adjusted<target.duration))target.currentTime=adjusted;
- }catch(e){}
- target.playbackRate=syncBaseRate;
- syncTimer=setInterval(()=>{
-  if(!syncSource||!syncTarget)return;
-  const s=mediaOf(syncSource),t=mediaOf(syncTarget);
-  if(!s||!t||s.paused||t.paused){stopSync('Une platine est arrêtée : SYNC désactivé.');return}
-  const bs=Number(decks[syncSource].bpm.value),bt=Number(decks[syncTarget].bpm.value);
-  if(bs<40||bs>240||bt<40||bt>240){stopSync('BPM invalide : SYNC désactivé.');return}
-  const base=(bs/bt)*s.playbackRate;
-  const error=signedPhaseError(beatPhase(s,bs),beatPhase(t,bt));
-  // Petite correction de vitesse continue pour réduire le décalage de phase.
-  const correction=Math.max(-0.025,Math.min(0.025,error*0.035));
-  const wanted=Math.max(0.5,Math.min(2,base*(1+correction)));
-  t.playbackRate=wanted;
-  syncBaseRate=base;
- },250);
- setStatus('SYNC actif : '+sourceId+' guide '+targetId+'. BPM '+bpmSource+' → '+bpmTarget+'.');
+ try{t.playbackRate=Math.max(.5,Math.min(2,bs/bt));await t.play()}catch(e){stopSync('Lance la platine cible manuellement, puis réessaie.');return}
+ try{const err=phaseError(beatPhase(s,bs),beatPhase(t,bt));const next=t.currentTime+err*(60/bt);if(next>=0&&next<t.duration)t.currentTime=next}catch(e){}
+ syncTimer=setInterval(()=>{const a=mediaOf(syncSource),b=mediaOf(syncTarget);if(!a||!b||a.paused||b.paused){stopSync('Une platine est arrêtée : SYNC désactivé.');return}const bpmA=Number(decks[syncSource].bpm.value),bpmB=Number(decks[syncTarget].bpm.value);const base=bpmA/bpmB;const err=phaseError(beatPhase(a,bpmA),beatPhase(b,bpmB));b.playbackRate=Math.max(.5,Math.min(2,base*(1+Math.max(-.025,Math.min(.025,err*.035)))));},250);
+ setStatus('SYNC actif : '+sourceId+' guide '+targetId+'.');
 }
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden&&syncTimer){
-  // Laisse le navigateur gérer la lecture en arrière-plan; le contrôle reprend au retour.
- }
+function featureNotice(name){alert(name+' : module prévu pour une prochaine mise à jour. Le scratch tactile et les commandes CUE sont déjà disponibles.')}
+function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{})}else document.exitFullscreen?.()}
+Object.keys(decks).forEach(id=>{
+ const d=decks[id];
+ d.file.addEventListener('change',()=>{const f=d.file.files?.[0];if(!f)return;stopSync('Morceau changé : relance SYNC si nécessaire.');if(objectUrls[id])URL.revokeObjectURL(objectUrls[id]);const url=URL.createObjectURL(f);objectUrls[id]=url;const v=f.type.startsWith('video/');d.audio.pause();d.video.pause();d.audio.removeAttribute('src');d.video.removeAttribute('src');d.audio.hidden=v;d.video.hidden=!v;const m=v?d.video:d.audio;m.src=url;m.load();d.name.textContent=f.name;d.cue=null;d.cueLabel.textContent='CUE : non défini';applyMixer();updateLibrary()});
+ [d.audio,d.video].forEach(m=>{m.addEventListener('play',()=>d.disc.classList.add('playing'));['pause','ended'].forEach(ev=>m.addEventListener(ev,()=>{d.disc.classList.remove('playing');if(syncSource===id||syncTarget===id)stopSync('Lecture interrompue : SYNC arrêté.')}))});
+ d.volume.addEventListener('input',applyMixer);d.pitch.addEventListener('input',()=>applyPitch(id));
+ // Contrôle scratch par glissement tactile/souris sur le disque.
+ let dragging=false,lastX=0,lastY=0;
+ d.disc.addEventListener('pointerdown',e=>{const m=mediaOf(id);if(!m)return;dragging=true;lastX=e.clientX;lastY=e.clientY;d.disc.classList.add('scratching');d.disc.setPointerCapture(e.pointerId);m.pause();});
+ d.disc.addEventListener('pointermove',e=>{if(!dragging)return;const m=mediaOf(id);if(!m)return;const dx=e.clientX-lastX;lastX=e.clientX;const delta=dx/450;try{m.currentTime=Math.max(0,Math.min(Number.isFinite(m.duration)?m.duration:m.currentTime+1,m.currentTime+delta))}catch(err){}});
+ const endScratch=()=>{if(!dragging)return;dragging=false;d.disc.classList.remove('scratching');const m=mediaOf(id);if(m)m.play().catch(()=>{})};
+ d.disc.addEventListener('pointerup',endScratch);d.disc.addEventListener('pointercancel',endScratch);d.disc.addEventListener('lostpointercapture',endScratch);
 });
+['bassA','trebleA','bassB','trebleB'].forEach(id=>document.getElementById(id).addEventListener('input',()=>featureNotice('Égaliseur '+id.slice(-1))));
+document.getElementById('crossfader').addEventListener('input',applyMixer);
+setTimeout(()=>document.getElementById('splash').classList.add('hide'),2200);
 applyMixer();
 </script>
 </body>
-</html>
+ </html>
+                                                                                                               
